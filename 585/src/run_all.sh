@@ -4,7 +4,7 @@
 set -euo pipefail
 SRC=$(cd "$(dirname "$0")" && pwd)
 NA=~/math_scavenge/tools/dl/nauty2_8_9          # nauty 2.8.9 source/build dir
-G=~/math_scavenge/tools/nauty/bin                # geng, labelg
+G=${NAUTY_BIN:-/usr/local/bin}   # directory with nauty geng, labelg
 gcc -O3 -march=native -Wall -o "$SRC/e585x" "$SRC/e585x.c" -I$NA $NA/nauty.a
 
 # 0. checker vs independent brute force (all graphs n <= 8)
