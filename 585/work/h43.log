@@ -1,0 +1,4 @@
+extend T=43: input 9245, candidates 1106844, bad 1104667, good 2177, filtered 21006
+extend T=43: input 9245, candidates 1134435, bad 1132182, good 2253, filtered 23565
+extend T=43: input 9245, candidates 1135905, bad 1133792, good 2113, filtered 20712
+extend T=43: input 9245, candidates 1128099, bad 1126008, good 2091, filtered 23112

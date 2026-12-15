@@ -1,0 +1,10 @@
+p= 2  |S_p|=         1  phi(p#)=          1  rho=1.00000  abs.density=0.50000 
+p= 3  |S_p|=         2  phi(p#)=          2  rho=1.00000  abs.density=0.33333 (lift identity ok)
+p= 5  |S_p|=         7  phi(p#)=          8  rho=0.87500  abs.density=0.23333 (lift identity ok)
+p= 7  |S_p|=        36  phi(p#)=         48  rho=0.75000  abs.density=0.17143 (lift identity ok)
+p=11  |S_p|=       301  phi(p#)=        480  rho=0.62708  abs.density=0.13030 (lift identity ok)
+p=13  |S_p|=      3004  phi(p#)=       5760  rho=0.52153  abs.density=0.10003 (lift identity ok)
+p=17  |S_p|=     39755  phi(p#)=      92160  rho=0.43137  abs.density=0.07787 (lift identity ok)
+p=19  |S_p|=    596145  phi(p#)=    1658880  rho=0.35937  abs.density=0.06146 (lift identity ok)
+p=23  |S_p|=  10950645  phi(p#)=   36495360  rho=0.30006  abs.density=0.04909 (lift identity ok)
+p=29  |S_p|= 258290882  phi(p#)= 1021870080  rho=0.25276  (from identity)

@@ -1,0 +1,9 @@
+L12(32): candidates 308685375 bad 269449163 good 39236212 | classes 16492505 | certs valid 269449163 invalid 0
+q37: candidates 19189314 bad 19189223 good 91 filtered 155451869 | kept 37 | certs valid 19189223 invalid 0
+pair 13 37 6: pair NB=13 EB=37 D=6: input 37, skipped by degree 0, w-candidates 2462, w-good 0, v-candidates 0, v-good 0 | certs valid 2462 invalid 0 missing 0
+h43: candidates 4505283 bad 4496649 good 8634 filtered 88395 | kept 2065 | certs valid 4496649 invalid 0
+e15: candidates 1973704 bad 1973314 good 390 filtered 0 | kept 65 | certs valid 1973314 invalid 0
+n=15 good graphs with >= 48 edges: 65; edge counts: 48:65
+e16: candidates 0 bad 0 good 0 filtered 0 | kept 0 | certs valid 0 invalid 0
+n=16 good graphs with >= 54 edges: 0
+done 19:58:45

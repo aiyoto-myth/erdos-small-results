@@ -1,0 +1,564 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Hset}{\mathcal{H}}
+\DeclareMathOperator{\lpf}{P^{-}}
+
+\title{On Erd\H{o}s Problem \#430 (= first part of \#385):\\
+the number of integers whose sequence consists only of primes,\\
+a bound beating every power of $\log x$}
+\author{Draft, 2026-12-14 (not yet independently refereed)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $n\ge 2$ call $m\in[1,n-1]$ \emph{admissible} if every prime factor of $m$ exceeds $n-m$.
+Erd\H{o}s (Problem \#430, equivalent to the first part of \#385) asked whether for all large $n$
+some admissible $m$ is composite. Let $H(x)$ be the number of $n\le x$ for which every admissible
+$m\ge 2$ is prime. Since $n-1$ is always admissible, every $n\ge3$ counted by $H(x)$ has $n-1$
+prime, so $H(x)\le\pi(x)+1$ and the set has density zero for trivial reasons; the question is how
+fast $H(x)/x$ decays. We prove
+\[
+  H(x)\ \ll\ x\exp\!\Big(-(\log x)^{1/(22\log\log\log x)}\Big),
+\]
+in particular $H(x)\ll_A x(\log x)^{-A}$ for every $A>0$. These bounds are purely asymptotic: they
+improve on the trivial bound only for astronomically large $x$ (see Remark~\ref{rem:range}, which also
+reports an independent re-check of the known search up to $10^{12}$). The proof works with residue classes modulo
+primorials. A lifting identity turns the problem into a lower-tail estimate for the number of reduced
+residues modulo $p\#$ in an interval of length about $p$. We prove that estimate in an elementary way
+(Brun's pure sieve plus McDiarmid's bounded-differences inequality). We also explain how the moment
+bounds of Montgomery and Vaughan give the $x(\log x)^{-A}$ bound, and sketch how a stronger sieve input
+would improve the exponent.
+\end{abstract}
+
+\section{Statement}
+
+Throughout, $p,q$ denote primes, $\lpf(m)$ is the least prime factor of $m\ge2$,
+\[
+  p\#=\prod_{q\le p}q,\qquad P(p)=\prod_{q<p}q\quad(\text{so }P(2)=1,\ p\#=p\,P(p)),
+\]
+$V(z)=\prod_{q\le z}(1-1/q)$, $\theta(t)=\sum_{q\le t}\log q$, and $\log_2=\log\log$,
+$\log_3=\log\log\log$. For a prime $p$ we write $p'$ for the next prime.
+Constants called $p_0,h_0,y_0,x_0,z_0$ and implied constants in $\ll$ are \emph{absolute} unless a
+subscript says otherwise.
+
+\begin{definition}\label{def:H}
+Fix $n\ge2$. An integer $m\in[1,n-1]$ is \emph{admissible} (for $n$) if every prime factor of $m$
+is $>n-m$ (so $m=1$ is admissible vacuously). Erd\H{o}s' sequence is $a_1=n-1$ and, for $k\ge2$,
+$a_k=\max\{m\in[1,a_{k-1}) : m \text{ admissible}\}$, as long as this set is nonempty.
+Let $\Hset$ be the set of $n\ge2$ such that every admissible $m\in[2,n-1]$ is prime, and
+$H(x)=\#\{n\le x: n\in\Hset\}$.
+\end{definition}
+
+In our convention the sequence always ends with the term $1$ (the example on the problem page,
+$n=8$: $a_1=7$, $a_2=5$, does not list $1$ as a term; the two readings are equivalent); ``all terms are prime'' is to be read as ``all terms
+$\ge2$ are prime'' (this matches the formal statement used in the computations, which ranges over
+$m\in(1,n)$). Lemma~\ref{lem:terms} shows that the terms are exactly the admissible integers in
+decreasing order, so $n\in\Hset$ is precisely the condition of Problem~\#430.
+
+\begin{theorem}\label{thm:main}
+For all sufficiently large $x$,
+\[
+  H(x)\ \le\ x\exp\!\Big(-(\log x)^{1/(22\log_3 x)}\Big).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:A}
+For every $A>0$, $H(x)\ll_A x(\log x)^{-A}$.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{cor:A} from Theorem~\ref{thm:main}]
+$(\log x)^{1/(22\log_3x)}=\exp\big(\log_2x/(22\log_3x)\big)\ge A\log_2x$ for $x\ge x_0(A)$, because
+$\log_2 x/\log_3 x$ grows faster than $\log(A\log_2x)=\log A+\log_3x$. Enlarging $x_0(A)$ so that
+Theorem~\ref{thm:main} also applies, $H(x)\le x\exp(-A\log_2x)=x(\log x)^{-A}$ for $x\ge x_0(A)$.
+For $2\le x<x_0(A)$ the bound is trivial: $H(x)\le x\le(\log x_0(A))^{A}\,x(\log x)^{-A}$.
+\end{proof}
+
+We are not aware of any nontrivial bound in the literature; the trivial bound $H(x)\le\pi(x)+1$ (for $n\ge3$,
+$n-1$ must be prime) was noted in the comments to Tao's blog post of 2024-08-19 (``Erd\H{o}s problem \#385, the parity problem, and Siegel zeroes''). In particular the density-zero statement is not new; the content of
+Theorem~\ref{thm:main} is the rate of decay.
+
+\begin{remark}[Range of validity and numerical supplement]\label{rem:range}
+All ``sufficiently large'' thresholds in this paper are astronomically large. Comparing the bound of
+Theorem~\ref{thm:main} with the trivial bound $\pi(x)+1\sim x/\log x$, one finds that the former is
+smaller only when $\log\log x\gtrsim1071$. Moreover, the crude constants in our proofs, as written
+and not optimized, need even more: for instance the second bound in Proposition~\ref{prop:tail}
+requires $\log p\gtrsim1.45\cdot10^5$, and it is applied with $p\asymp\log x$. So
+Theorem~\ref{thm:main} and Corollary~\ref{cor:A} are purely asymptotic statements and say nothing
+about any range of $x$ accessible to computation.
+
+As a numerical supplement we searched all $n\le10^{12}$, by two independent methods: (A) a segmented
+sieve for least prime factors, maintaining $\max\{m+\lpf(m): m<n\text{ composite}\}$, up to $10^{11}$;
+(B) testing each $n$ by the criterion of Lemma~\ref{lem:char}, with a wheel modulo $23\#$, up to
+$10^{12}$. The two methods give identical output up to $10^8$, agree with a brute-force
+implementation of Definition~\ref{def:H} up to $1100$, and agree with the OEIS b-file of A322293
+up to $10^8$. Result: $\Hset\cap[5,10^{12}]$ has exactly $100$ elements; the largest are
+$5880,5882,8742,267672,267680$, and there is no element in $(267680,10^{12}]$.
+This is only an independent confirmation: searches to $10^{11}$ (Leandre Jack, 2026-09-03) and to
+$1.0011\cdot10^{12}$ (user Aleksanndr\_NFA, 2026-09-23) were already reported on the erdosproblems.com forum for \#385.
+\end{remark}
+
+\paragraph{Standard facts used.}
+\begin{itemize}
+\item[(F1)] (Mertens) $V(z)=(e^{-\gamma}+o(1))/\log z$; in particular $V(z)\ge 1/(2\log z)$ for $z\ge z_0$.
+\item[(F2)] (Mertens) $s(z):=\sum_{q\le z}1/q=\log_2 z+B+o(1)$ with $B=0.2614\ldots$; in particular
+  $s(z)\le\log_2z+1$ for $z\ge z_0$.
+\item[(F3)] (Prime number theorem) $\theta(t)\sim t$, and $\pi(y)-1-\pi(y/2)\ge y/(3\log y)$ for $y\ge y_0$.
+\item[(F4)] (Bertrand) $p<p'<2p$.
+\item[(F5)] (McDiarmid's bounded-differences inequality; C.~McDiarmid, \emph{On the method of bounded
+  differences}, Surveys in Combinatorics 1989, LMS Lecture Note Ser.~141, 148--188.)
+  Let $X_1,\dots,X_N$ be independent random variables, $X_i$ taking values in a finite set $\Omega_i$,
+  and let $f:\prod\Omega_i\to\mathbb{R}$ satisfy $|f(\omega)-f(\omega')|\le c_i$ whenever $\omega,\omega'$
+  differ only in the $i$-th coordinate. Then for every $t>0$
+  \[
+    \Prob\big(f(X)-\E f(X)\le -t\big)\le\exp\Big(-\frac{2t^2}{\sum_i c_i^2}\Big).
+  \]
+\end{itemize}
+
+\section{The characterization}
+
+\begin{lemma}\label{lem:terms}
+For $n\ge2$ the terms of Erd\H{o}s' sequence are exactly the admissible integers in $[1,n-1]$,
+listed in decreasing order.
+\end{lemma}
+
+\begin{proof}
+$a_1=n-1$ is admissible, since all its prime factors are $>1=n-a_1$. Whether $m$ is admissible depends
+only on $n$ and $m$, not on earlier terms. So by induction $a_k$ is the $k$-th largest admissible
+integer: $a_k$ is the largest admissible integer below $a_{k-1}$.
+\end{proof}
+
+For a prime $p$ and an integer $n$ let $r_p(n)\in\{0,1,\dots,p-1\}$ be the residue of $n$ mod $p$,
+so $n-r_p(n)=p\lfloor n/p\rfloor$.
+
+\begin{definition}\label{def:F}
+For a prime $p$ and $n\in\Z$, say that $n$ \emph{fails at $p$}, written $F_p(n)$, if
+\[
+  p\nmid n\qquad\text{and}\qquad \gcd\big(n-r_p(n),\,P(p)\big)=1 .
+\]
+Since $p\nmid P(p)$, the second condition says that $\lfloor n/p\rfloor$ has no prime factor $<p$.
+\end{definition}
+
+\begin{lemma}\label{lem:char}
+Let $n\ge2$. Then $n\in\Hset$ if and only if there is no prime $p$ with $p^2<n$ and $F_p(n)$.
+\end{lemma}
+
+\begin{proof}
+Admissibility of $m\in[2,n-1]$ means $\lpf(m)>n-m$. A prime $m$ is admissible iff $m>n/2$; we need
+only composites. Let $m$ be composite with $\lpf(m)=p$. Then $m$ is admissible iff
+$m\in(n-p,n)$.
+
+If $p\mid n$, the open interval $(n-p,n)$ contains no multiple of $p$. If $p\nmid n$, it contains
+exactly one, namely $m_p:=p\lfloor n/p\rfloor=n-r_p(n)$. So a composite admissible $m$ with
+$\lpf(m)=p$ exists iff $p\nmid n$ and $m_p$ is composite with $\lpf(m_p)=p$, i.e. iff $p\nmid n$,
+$\lfloor n/p\rfloor\ge2$ and $\lfloor n/p\rfloor$ has no prime factor $<p$. An integer $\ge2$ with
+no prime factor $<p$ is $\ge p$, so this is equivalent to: $p\nmid n$, $\lfloor n/p\rfloor\ge p$, and
+$\lfloor n/p\rfloor$ has no prime factor $<p$. Now $\lfloor n/p\rfloor\ge p\iff n\ge p^2\iff n>p^2$
+(because $p\nmid n$), and the remaining conditions are $F_p(n)$. Hence some admissible
+$m\in[2,n-1]$ is composite iff $F_p(n)$ holds for some $p$ with $p^2<n$.
+\end{proof}
+
+\section{Local conditions and the counting reduction}
+
+\begin{lemma}[Periodicity]\label{lem:period}
+Whether $F_p(n)$ holds depends only on $n\bmod p\#$.
+\end{lemma}
+
+\begin{proof}
+$r_p(n)$ depends on $n\bmod p$, and $n-r_p(n)\bmod P(p)$ depends on $n\bmod P(p)$ and on $r_p(n)$.
+Since $p\#=p\,P(p)$, both are determined by $n\bmod p\#$.
+\end{proof}
+
+So $F_p$ is a well-defined property of residues $a\in\Z/p\#\Z$, and also of residues modulo any
+multiple of $p\#$.
+
+\begin{definition}\label{def:S}
+For a prime $y$ let
+\[
+  S_y=\{a\in\Z/y\#\Z:\ \text{no prime } p\le y \text{ has } F_p(a)\},\qquad
+  \sigma_y=\frac{|S_y|}{y\#}.
+\]
+\end{definition}
+
+\begin{remark}\label{rem:normalization}
+$S_y$ is \emph{not} contained in the reduced residues: for instance $0\in S_y$, since $F_p(a)$
+requires $p\nmid a$. So the natural normalization is $|S_y|/y\#$ (absolute density), not
+$|S_y|/\varphi(y\#)$. (The two differ by the factor $y\#/\varphi(y\#)\asymp\log y$, which does not
+matter for the final result.) Numerically $\sigma_{23}=0.0491$.
+\end{remark}
+
+\begin{lemma}[Counting reduction]\label{lem:count}
+For every prime $y$ and every $x\ge1$,
+\[
+  H(x)\ \le\ y^2+\sigma_y\,x+y\#.
+\]
+\end{lemma}
+
+\begin{proof}
+If $n\in\Hset$ and $n>y^2$, then every $p\le y$ has $p^2\le y^2<n$, so by Lemma~\ref{lem:char} no
+$p\le y$ has $F_p(n)$, i.e. $n\bmod y\#\in S_y$. Each residue class mod $y\#$ contains at most
+$x/y\#+1$ integers in $[1,x]$. Hence
+$H(x)\le y^2+|S_y|(x/y\#+1)\le y^2+\sigma_yx+y\#$, using $|S_y|\le y\#$.
+\end{proof}
+
+\section{The lifting identity and the one-step recursion}
+
+For a prime $p$ with next prime $p'$, put $h=h_p=p'-1$ and define, for $a\in\Z/p\#\Z$,
+\[
+  C(a)=C_p(a)=\#\{\,j\in[1,h]:\ \gcd(a-j,\,p\#)=1\,\}.
+\]
+This is the number of reduced residues mod $p\#$ in the block $\{a-h,\dots,a-1\}$ of $h$ consecutive
+integers. Its mean over $a\in\Z/p\#\Z$ is
+\[
+  \mu=\mu_p=h\,\frac{\varphi(p\#)}{p\#}=h\,V(p).
+\]
+
+\begin{lemma}[Lifting identity]\label{lem:lift}
+Let $p<p'$ be consecutive primes and $a\in\Z/p\#\Z$. Among the $p'$ residues $b\in\Z/p'\#\Z$ with
+$b\equiv a\pmod{p\#}$, exactly $C_p(a)$ satisfy $F_{p'}(b)$. Consequently
+\[
+  |S_{p'}|=\sum_{a\in S_p}\big(p'-C_p(a)\big),\qquad
+  \sigma_{p'}=\frac1{p\#}\sum_{a\in S_p}\Big(1-\frac{C_p(a)}{p'}\Big).
+\]
+\end{lemma}
+
+\begin{proof}
+By the Chinese remainder theorem, $b\mapsto r_{p'}(b)$ is a bijection from the lifts $b$ of $a$ onto
+$\{0,1,\dots,p'-1\}$. By definition $F_{p'}(b)$ holds iff $r:=r_{p'}(b)\ne0$ and
+$\gcd(b-r,P(p'))=1$. Now $P(p')=p\#$ and $b\equiv a\pmod{p\#}$, so $\gcd(b-r,p\#)=\gcd(a-r,p\#)$.
+Hence the number of lifts failing at $p'$ is $\#\{r\in[1,p'-1]:\gcd(a-r,p\#)=1\}=C_p(a)$.
+
+Next, $b\in S_{p'}$ iff ($b\bmod p\#\in S_p$ and not $F_{p'}(b)$), since $F_q(b)$ for $q\le p$
+depends only on $b\bmod p\#$. Summing $p'-C_p(a)$ over $a\in S_p$ gives $|S_{p'}|$; divide by
+$p'\#=p'\cdot p\#$.
+\end{proof}
+
+(The identity was also verified numerically by brute force for $p'\le23$.)
+
+\begin{lemma}[One-step recursion]\label{lem:rec}
+Let $p<p'$ be consecutive primes, $0\le T\le p'$, and
+$\beta_p(T)=\frac1{p\#}\#\{a\in\Z/p\#\Z: C_p(a)<T\}$. Then
+\[
+  \sigma_{p'}\le\sigma_p\Big(1-\frac{T}{p'}\Big)+\frac{T}{p'}\,\beta_p(T)
+  \le \sigma_p\Big(1-\frac{T}{p'}\Big)+\beta_p(T).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $1-C/p'=(1-T/p')+(T-C)/p'$. If $C\ge T$ the second term is $\le0$; if $0\le C<T$ it is
+$\le T/p'$. Summing over $a\in S_p$ and using Lemma~\ref{lem:lift},
+\[
+  p\#\,\sigma_{p'}\le |S_p|\Big(1-\frac T{p'}\Big)+\frac T{p'}\#\{a\in S_p:C(a)<T\}
+  \le |S_p|\Big(1-\frac T{p'}\Big)+\frac T{p'}\#\{a:C(a)<T\}.\qedhere
+\]
+\end{proof}
+
+So everything reduces to showing that $C_p(a)$ is rarely much smaller than its mean $\mu_p\asymp
+p/\log p$.
+
+\section{The lower tail of $C_p(a)$}
+
+\subsection{A deterministic lower bound: Brun's pure sieve}
+
+\begin{lemma}\label{lem:brun}
+Let $M$ be a set of $h$ consecutive integers, $z\ge2$, $Q=\prod_{q\le z}q$, $s=s(z)=\sum_{q\le z}1/q$,
+and let $r$ be an odd positive integer with $r+1\ge e^2s$. Then
+\[
+  \#\{m\in M:\gcd(m,Q)=1\}\ \ge\ hV(z)-2h\,e^{-(r+1)}-z^{r}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $\nu\ge1$ one has $\sum_{k=0}^{r}(-1)^k\binom{\nu}{k}=(-1)^r\binom{\nu-1}{r}\le0$ for odd $r$,
+while for $\nu=0$ the sum is $1$. Applying this with $\nu=\omega(\gcd(m,Q))$:
+\[
+  \mathbf 1_{\gcd(m,Q)=1}\ \ge \sum_{\substack{d\mid\gcd(m,Q)\\ \omega(d)\le r}}\mu(d).
+\]
+Summing over $m\in M$, and using $\#\{m\in M:d\mid m\}=h/d+\vartheta_d$ with $|\vartheta_d|<1$,
+\[
+  \#\{m\in M:\gcd(m,Q)=1\}\ \ge\ h\sum_{\substack{d\mid Q\\ \omega(d)\le r}}\frac{\mu(d)}d-N_r,
+  \qquad N_r=\#\{d\mid Q:\omega(d)\le r\}.
+\]
+Here $N_r=\sum_{k\le r}\binom{\pi(z)}k\le(\pi(z)+1)^r\le z^r$ (as $\pi(z)+1\le z$ for $z\ge2$). Let
+$e_k=\sum_{d\mid Q,\ \omega(d)=k}1/d\le s^k/k!$, because each such $1/d$ occurs $k!$ times in the
+expansion of $s^k$. Then
+\[
+  \sum_{\substack{d\mid Q\\ \omega(d)\le r}}\frac{\mu(d)}d=V(z)-\sum_{k>r}(-1)^ke_k\ \ge\ V(z)-\sum_{k\ge r+1}\frac{s^k}{k!}.
+\]
+Since $s/(r+2)\le e^{-2}<1/2$, the tail is at most $2s^{r+1}/(r+1)!\le2\big(es/(r+1)\big)^{r+1}\le2e^{-(r+1)}$,
+using $k!\ge(k/e)^k$ and $r+1\ge e^2s$.
+\end{proof}
+
+\begin{lemma}\label{lem:J}
+There is $h_0$ such that for every $h\ge h_0$, with
+\[
+  z=z(h)=\exp\Big(\frac{\log h}{20\log\log h}\Big)\qquad(\text{so } z\le h^{1/2}),
+\]
+every set $M$ of $h$ consecutive integers contains at least $\tfrac12hV(z)$ integers coprime to
+$\prod_{q\le z}q$.
+\end{lemma}
+
+\begin{proof}
+Put $L=\log h$, so $\log z=L/(20\log L)$ and $\log_2z\le\log L$. For $h$ large, $z\ge z_0$, so by
+(F2) $s\le\log_2z+1$. Take $r$ the odd integer in $[e^2(\log_2z+1),\,e^2(\log_2z+1)+2)$. Then
+$r+1\ge e^2s$, and $r\le 9\log L$ for large $L$. Lemma~\ref{lem:brun} gives the count
+$\ge hV(z)-2h(\log z)^{-e^2}-z^r$. By (F1), $V(z)\ge1/(2\log z)$, so
+$2h(\log z)^{-e^2}\le\tfrac14hV(z)$ for large $h$. Also
+$z^r\le\exp\big(9\log L\cdot L/(20\log L)\big)=h^{9/20}$, while $\tfrac14hV(z)\ge h/(8\log z)\ge h/(8L)$,
+so $z^r\le\tfrac14hV(z)$ for large $h$.
+\end{proof}
+
+\subsection{Randomness from the large primes}
+
+\begin{proposition}[Lower tail]\label{prop:tail}
+There is a prime $p_0$ such that for every prime $p\ge p_0$, with $h=p'-1$, $\mu=\mu_p=hV(p)$ and $z=z(h)$ as in
+Lemma~\ref{lem:J},
+\[
+  \beta_p:=\frac1{p\#}\#\Big\{a\in\Z/p\#\Z:\ C_p(a)<\frac{\mu_p}4\Big\}\ \le\ \exp\Big(-\frac{z}{192\log^2p}\Big)
+  \ \le\ \exp\big(-g(p)\big),
+\]
+where $g(t)=\exp\big(\log t/(21\log_2t)\big)=t^{1/(21\log_2 t)}$.
+\end{proposition}
+
+\begin{proof}
+Note $p\le h<2p$ by (F4), and $z\le h^{1/2}<p$ for $p$ large. Let $Q=\prod_{q\le z}q$. Choose
+$a\in\Z/p\#\Z$ uniformly at random. By the Chinese remainder theorem, $a\bmod Q$ and the residues
+$a_q:=a\bmod q$ for the primes $z<q\le p$ are independent, and each $a_q$ is uniform on $\Z/q\Z$. Since
+$\gcd(a-j,p\#)=1$ iff $\gcd(a-j,Q)=1$ and $a_q\not\equiv j\pmod q$ for all $z<q\le p$,
+\[
+  C(a)=\#\{\,j\in J:\ a_q\not\equiv j \ (\mathrm{mod}\ q)\ \ \forall q\in(z,p]\,\},\qquad
+  J=J(a\bmod Q)=\{j\in[1,h]:\gcd(a-j,Q)=1\}.
+\]
+
+\emph{Conditional mean.} Fix $a\bmod Q$, hence $J$. As $j\mapsto a-j$ maps $[1,h]$ onto $h$
+consecutive integers, Lemma~\ref{lem:J} gives $|J|\ge\frac12hV(z)$ (for $p\ge p_0$, so that $h\ge h_0$).
+For each $j\in J$, independence gives $\Prob(a_q\not\equiv j\ \forall q\in(z,p])=\prod_{z<q\le p}(1-1/q)
+=V(p)/V(z)$. Hence
+\[
+  \E\big[C\mid a\bmod Q\big]=|J|\,\frac{V(p)}{V(z)}\ \ge\ \tfrac12hV(p)=\tfrac12\mu .
+\]
+
+\emph{Bounded differences.} Still conditioning on $a\bmod Q$, $C$ is a function of the independent
+coordinates $(a_q)_{z<q\le p}$. If two configurations differ only at $q$, with values $a_q$ and
+$a'_q$, then a $j$ that survives in the first and not in the second satisfies $j\equiv a'_q\pmod q$.
+So $C$ changes by at most $c_q:=\lceil h/q\rceil\le h/q+1$. Hence
+\[
+  \sum_{z<q\le p}c_q^2\le\sum_{z<q\le p}\Big(\frac{2h^2}{q^2}+2\Big)\le\frac{4h^2}{z}+2\pi(p)\le\frac{6h^2}{z},
+\]
+using $\sum_{m>z}m^{-2}\le1/\lfloor z\rfloor\le2/z$ and $\pi(p)\le p\le h\le h^2/z$.
+
+\emph{Conclusion.} If $C<\mu/4$ then $C-\E[C\mid a\bmod Q]\le-\mu/4$. By (F5) with $t=\mu/4$,
+\[
+  \Prob\Big(C<\frac\mu4\ \Big|\ a\bmod Q\Big)\le\exp\Big(-\frac{2(\mu/4)^2}{6h^2/z}\Big)=\exp\Big(-\frac{zV(p)^2}{48}\Big)
+  \le\exp\Big(-\frac{z}{192\log^2p}\Big),
+\]
+by (F1). Averaging over $a\bmod Q$ gives the first bound.
+
+For the second bound: $t\mapsto\log t/(20\log_2 t)$ is increasing for $t\ge e^e$ and $h\ge p$, so
+$z\ge\exp\big(\log p/(20\log_2p)\big)=g(p)\cdot\exp\big(\log p/(420\log_2p)\big)$, and the last factor
+exceeds $192\log^2p$ once $p$ is large.
+\end{proof}
+
+\section{Iteration}
+
+\begin{proposition}\label{prop:sigma}
+There is $y_0\ge2p_0$, where $p_0$ is the prime of Proposition~\ref{prop:tail}, such that for every
+prime $y\ge y_0$, $\ \sigma_y\le\exp\big(-g(y)/3\big)$.
+\end{proposition}
+
+\begin{proof}
+Let $p_0$ be the prime of Proposition~\ref{prop:tail}. We choose $y_0\ge2p_0$ so large that each of
+the finitely many steps below marked ``for $y$ large'' holds for all $y\ge y_0$. For a prime $p\ge p_0$ apply Lemma~\ref{lem:rec}
+with $T=\mu_p/4$ (clearly $T\le p'$). Since $h/p'=(p'-1)/p'\ge\frac12$ and by (F1),
+\[
+  \frac{T}{p'}=\frac{hV(p)}{4p'}\ge\frac{V(p)}8\ge\delta_p:=\frac1{16\log p}.
+\]
+So for consecutive primes $p_0\le p<p'$,
+\begin{equation}\label{eq:rec}
+  \sigma_{p'}\le\sigma_p(1-\delta_p)+\beta_p .
+\end{equation}
+By induction on $y$, starting from $\sigma_{p_0}\le1$ and using $0\le1-\delta_p\le1$, \eqref{eq:rec} gives
+for every prime $y\ge p_0$
+\[
+  \sigma_y\le\prod_{p_0\le p<y}(1-\delta_p)+\sum_{p_0\le p<y}\beta_p\prod_{p<q<y}(1-\delta_q)
+\]
+(products over primes; empty products are $1$). Now let $y\ge y_0$, so $y\ge2p_0$. The first term, and every summand with
+$p\le y/2$, is at most
+\[
+  \prod_{y/2<q<y}(1-\delta_q)\le\exp\Big(-\frac{\pi(y)-1-\pi(y/2)}{16\log y}\Big)\le\exp\Big(-\frac{y}{50\log^2y}\Big)
+\]
+for $y$ large, by (F3). There are at most $\pi(y/2)+1\le y+1$ such terms. For $y/2<p<y$,
+Proposition~\ref{prop:tail} gives $\beta_p\le e^{-g(p)}\le e^{-g(y/2)}$ ($g$ is increasing for large
+arguments). Hence
+\[
+  \sigma_y\le(y+1)e^{-y/(50\log^2y)}+y\,e^{-g(y/2)}.
+\]
+Now $g(y/2)\ge\exp\big((\log y-1)/(21\log_2y)\big)\ge g(y)/2$, and $g(y)=y^{o(1)}$, so
+$y/(50\log^2y)\ge g(y)/2$ for large $y$. Thus $\sigma_y\le 3y\,e^{-g(y)/2}\le e^{-g(y)/3}$ for $y$ large,
+since $g(y)/\log y\to\infty$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Let $x$ be large and let $y$ be the largest prime with $\theta(y)\le\frac12\log x$. Then
+$y\#=e^{\theta(y)}\le\sqrt x$. If $y^+$ is the next prime, $\theta(y^+)>\frac12\log x$; by (F3)
+$\theta(t)\sim t$ and $y^+\sim y$, so $y\ge\frac13\log x$ for large $x$; also $y\le\log x$. We take
+$x$ so large that $y\ge y_0$, with $y_0$ from Proposition~\ref{prop:sigma}. By
+Lemma~\ref{lem:count} and Proposition~\ref{prop:sigma},
+\[
+  H(x)\le(\log x)^2+x\,e^{-g(y)/3}+\sqrt x .
+\]
+As $g$ is increasing and $\log(t/3)\ge\log t-1.1$, we have
+$g(y)\ge g(\tfrac13\log x)\ge g(\log x)\,e^{-1.1/(21\log_3x)}\ge\frac12 g(\log x)$, where
+$g(\log x)=(\log x)^{1/(21\log_3x)}$. Hence
+\[
+  H(x)\le x\exp\Big(-\tfrac16(\log x)^{1/(21\log_3x)}\Big)+2\sqrt x\le x\exp\Big(-(\log x)^{1/(22\log_3x)}\Big)
+\]
+for large $x$. \qed
+
+\section{Second route: the Montgomery--Vaughan moment bound}
+
+This section gives the route proposed in the original sketch. It yields
+Corollary~\ref{cor:A} (but not the stronger Theorem~\ref{thm:main}).
+
+\paragraph{The statement.} For $q,h\ge1$ and a positive integer $k$ let
+\[
+  M_k(q;h)=\sum_{n=1}^{q}\Big(\sum_{\substack{1\le m\le h\\ \gcd(n+m,q)=1}}1-h\frac{\varphi(q)}q\Big)^{k}.
+\]
+Montgomery and Vaughan (H.~L.~Montgomery, R.~C.~Vaughan, \emph{On the distribution of reduced residues},
+Ann.\ of Math.\ (2) 123 (1986), 311--333) proved that for every fixed positive integer $k$, uniformly
+in $q\ge1$ and $h\ge1$,
+\begin{equation}\label{eq:MV}
+  M_k(q;h)\ \ll_k\ q\Big(h\frac{\varphi(q)}q\Big)^{k/2}+q\,h\frac{\varphi(q)}q .
+\end{equation}
+In the sharper form recorded by Montgomery and Soundararajan (\emph{Primes in short intervals},
+Comm.\ Math.\ Phys.\ 252 (2004), eqs.\ (10)--(11) and the display before their Theorem~1):
+$M_k(q;h)=q(\varphi(q)/q)^kV_k(q;h)$ (MV, Lemma~2) with
+\[
+  V_k(q;h)\ll_k\Big(\frac{hq}{\varphi(q)}\Big)^{k/2}\Big(1+h^{-1/(7k)}\Big(\frac q{\varphi(q)}\Big)^{2^k+k/2}\Big),
+\]
+i.e.\ $M_k(q;h)\ll_kq(h\varphi(q)/q)^{k/2}\big(1+h^{-1/(7k)}(q/\varphi(q))^{2^k+k/2}\big)$.
+
+\emph{Source check.} We could not access the original article (paywalled). Formula~\eqref{eq:MV} is
+quoted in the same form by Bloom--Kuperberg (\emph{Odd moments and adding fractions}, arXiv:2312.09021,
+\S1.1, ``for any fixed integer $k\ge1$'', implied constants depending only on $k$) and by Aryan
+(\emph{Distribution of squares modulo a composite number}, arXiv:1502.05062, eq.~(1.22)). The
+$V_k$ form is the one in Montgomery--Soundararajan; we have not checked it against the original
+article, and it is only a back-up: the argument below uses \eqref{eq:MV}. These are the three
+sources we used. Either form suffices below: the implied constant depends only on $k$, the bound is
+uniform in $q$ and $h$, and there is no restriction relating $h$ to $q$. (Applying the $V_k$ form to
+$M_{2k}$, i.e.\ with $k$ replaced by $2k$, the extra factor is $h^{-1/(14k)}(q/\varphi(q))^{4^k+k}$; for
+our $q=p\#$, $h\asymp p$, it is $\ll_k p^{-1/(14k)}(\log p)^{4^k+k}\to0$, so both forms give
+$M_{2k}\ll_k q\mu^k$.)
+
+\begin{proposition}\label{prop:MV}
+For every fixed integer $k\ge1$ and every prime $p$ with $\mu_p\ge1$,
+\[
+  \#\Big\{a\in\Z/p\#\Z:\ C_p(a)<\frac{\mu_p}2\Big\}\ \ll_k\ p\#\,\mu_p^{-k}.
+\]
+\end{proposition}
+
+\begin{proof}
+Take $q=p\#$ and $h=p'-1$. Then $h\varphi(q)/q=\mu_p$. For $a\in\Z/q\Z$ put $n=a-h-1$. Then
+$\{n+1,\dots,n+h\}=\{a-h,\dots,a-1\}$, so the inner count in $M_{2k}(q;h)$ at $n$ equals $C_p(a)$, and
+$a\mapsto n$ is a bijection of $\Z/q\Z$. Hence $\sum_a(C_p(a)-\mu_p)^{2k}=M_{2k}(q;h)\ll_kq(\mu_p^k+\mu_p)\le2q\mu_p^k$.
+If $C_p(a)<\mu_p/2$ then $(C_p(a)-\mu_p)^{2k}>(\mu_p/2)^{2k}$, so the count is
+$\ll_k 4^kq\mu_p^{k}/\mu_p^{2k}$.
+\end{proof}
+
+\begin{corollary}[Corollary~\ref{cor:A} via MV]
+Fix $k\ge2$. Lemma~\ref{lem:rec} with $T=\mu_p/2$ gives $\sigma_{p'}\le\sigma_p(1-\delta'_p)+\beta'_p$ with
+$\delta'_p\ge1/(8\log p)$ and $\beta'_p\ll_k\mu_p^{-k}\le(2\log p/p)^k$ (for $p\ge p_0$, by (F1)).
+The iteration of \S6 then gives
+\[
+  \sigma_y\ll_k (y+1)e^{-y/(30\log^2y)}+\sum_{y/2<p<y}\Big(\frac{2\log p}p\Big)^k\ll_k(\log y)^ky^{1-k},
+\]
+and the choice of $y$ in \S7 gives $H(x)\ll_k x(\log_2x)^k(\log x)^{1-k}$ (which beats the trivial
+bound only for $k\ge3$). Taking $k=\lceil A\rceil+2$ gives $H(x)\ll_A x(\log x)^{-A}$.
+\end{corollary}
+
+The constant in \eqref{eq:MV} is not explicit in $k$, so this route cannot let $k\to\infty$ with $p$.
+That is why the main proof uses the bounded-differences argument, which gives an error that decays
+faster than every power of $p$.
+
+\section{Remarks}
+
+\begin{remark}[Comparison with the original sketch]
+The sketch was correct in substance; the points corrected here are the following.
+(1) $S_p$ contains non-reduced classes, so the density should be normalized by $p\#$
+(Remark~\ref{rem:normalization}); with the $\varphi(p\#)$ normalization the recursion still holds,
+with an extra factor $p\#/\varphi(p\#)\asymp\log p$ in the error term, as the sketch had.
+(2) The condition $p^2<n$ is handled by discarding $n\le y^2$ (Lemma~\ref{lem:count}).
+(3) $y$ is chosen with $\theta(y)\le\frac12\log x$; only $y\asymp\log x$ is needed.
+(4) The Brun--Titchmarsh refinement (using that $n-1$ is prime) is unnecessary; it would gain only a
+factor $\log x/\log_2x$, which is negligible here.
+(5) The MV step is valid as stated: $\#\{a:C(a)<\mu/2\}\ll_kp\#\,\mu^{-k}$, from the $2k$-th moment.
+\end{remark}
+
+\begin{remark}[Stronger sieve input]
+The exponent in Theorem~\ref{thm:main} is limited only by Lemma~\ref{lem:J}. If one uses the
+fundamental lemma of the combinatorial sieve, with level $D=z^u$ for a large fixed $u$, in the form
+$\#\{m\in M:(m,Q)=1\}=hV(z)(1+O(u^{-u/2}))+O(z^u)$ (see e.g.\ Halberstam--Richert, \emph{Sieve Methods},
+Ch.~2, or Tenenbaum, \emph{Introduction to Analytic and Probabilistic Number Theory}, Ch.~I.4,
+Fundamental Lemma; the theorem numbering has not been rechecked), one may take $z=h^{\eta}$ for a small
+fixed $\eta>0$ in Lemma~\ref{lem:J}. The rest of the argument is unchanged and gives
+$\beta_p\le\exp(-cp^{\eta}/\log^2p)$, $\sigma_y\le\exp(-y^{\eta}/\log^3y)$, and
+\[
+  H(x)\ll x\exp\big(-(\log x)^{\eta'}\big)\qquad\text{for some absolute }\eta'>0 .
+\]
+With the lower-bound linear sieve (Jurkat--Richert/Iwaniec: $f(s)>0$ for $s>2$, level
+$D=h/\log^2h$, remainder $\le D$) one can take $z=h^{1/2-\varepsilon}$, which gives
+$H(x)\ll_\varepsilon x\exp(-(\log x)^{1/2-\varepsilon})$. (Here the sieve gives
+$|J|\ge c(\varepsilon)hV(z)$ with a small constant $c(\varepsilon)>0$ in place of $\frac12hV(z)$; the
+threshold $T$ becomes $c(\varepsilon)\mu/4$ and the exponent in the bounded-differences step acquires a
+factor $c(\varepsilon)^2$, which does not affect the exponent $\frac12-\varepsilon$.) We have not written these two variants out
+in full detail; they are stated here as remarks, not as theorems.
+\end{remark}
+
+\begin{remark}[What the method cannot do cheaply]
+Heuristically, the events ``$n$ fails at $p$'' for $p\le y$ behave independently with probabilities
+about $C/p'\approx e^{-\gamma}/\log p$. This suggests $\sigma_y=\exp\big(-(c+o(1))\,y/\log^2y\big)$,
+which would give $H(x)\le x\exp(-c\log x/(\log_2x)^2)$ (the limit of the method with $y\#\le x$). Our
+argument gets only $\exp(-y^{1/2-\varepsilon})$ at best: in the bounded-differences step the primes
+just above $z$ have Lipschitz constants $\approx h/z$, and our deterministic lower-bound method is
+limited by the parity barrier to $z<h^{1/2}$. The reason is that the conditional-mean step needs
+$|J|\ge c\,hV(z)$ for \emph{every} class $a\bmod Q$ (a deterministic lower bound), and the lower-bound
+function $f(s)$ of the linear sieve vanishes for $s\le2$, so with level at most $h$ no such bound is
+available once $z\ge h^{1/2}$. (Known lower bounds for Jacobsthal's function show only that, when $z$
+is close to $h$, namely $z\approx h/(\log h)^{O(1)}$, the worst interval may indeed contain no
+survivor; they do not obstruct the range $h^{1/2}<z<h^{1-\varepsilon}$.) If one required
+$|J|\ge c\,hV(z)$ only for most classes $a\bmod Q$ and added the measure of the exceptional classes to
+$\beta_p$, one could in principle go beyond $\sqrt h$; we have not pursued this. Reaching
+$\exp(-cy/\log^2y)$ would need a large-deviation estimate for reduced residues in short intervals with
+probabilities $\exp(-c\mu)$, together with control of the dependence across the steps $p$. We did not
+attempt this. In any case none of this approaches finiteness of $\Hset$, which by Tao's discussion
+(blog post of 2024-08-19) appears to need ideas beyond the parity barrier.
+\end{remark}
+
+\begin{remark}[Numerics]
+$\sigma_p$ for $p=2,3,\dots,23$ equals $0.5,\ 0.333,\ 0.233,\ 0.171,\ 0.130,\ 0.100,\ 0.078,\ 0.061,\ 0.049$
+(computed by applying Lemma~\ref{lem:lift} exactly). In a Monte Carlo test with $20000$ random $a$ for each
+of $p=101,211,1009$ ($\mu=12.2,\ 23.0,\ 81.9$), no sample had $C_p(a)<\mu/4$; the minima were
+$4,13,62$. These primes are very far below the range in which the proof actually operates
+(Remark~\ref{rem:range}), so the Monte Carlo data are only an illustration. The exhaustive search
+shows $\Hset\cap[5,10^{12}]$ has exactly $100$ elements, the largest being $267680$
+(Remark~\ref{rem:range}).
+\end{remark}
+
+\end{document}

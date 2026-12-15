@@ -1,0 +1,4 @@
+extend T=48: input 517, candidates 496329, bad 496233, good 96, filtered 0
+extend T=48: input 517, candidates 488224, bad 488111, good 113, filtered 0
+extend T=48: input 517, candidates 492150, bad 492057, good 93, filtered 0
+extend T=48: input 517, candidates 497001, bad 496913, good 88, filtered 0

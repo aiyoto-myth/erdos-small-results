@@ -1,0 +1,4 @@
+extend T=37: input 4123126, candidates 4789953, bad 4789936, good 17, filtered 38912811
+extend T=37: input 4123127, candidates 4789221, bad 4789187, good 34, filtered 38955921
+extend T=37: input 4123126, candidates 4803857, bad 4803840, good 17, filtered 38867656
+extend T=37: input 4123126, candidates 4806283, bad 4806260, good 23, filtered 38715481
